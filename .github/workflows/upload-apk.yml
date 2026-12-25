@@ -1,0 +1,23 @@
+name: upload-apk
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        required: true
+      sha:
+        required: true
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download and verify APK
+        run: |
+          set -euo pipefail
+          curl -fsSL -o /tmp/Cove-v0.0.2.apk "${{ inputs.url }}"
+          echo "${{ inputs.sha }}  /tmp/Cove-v0.0.2.apk" | sha256sum -c -
+      - name: Upload APK asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload v0.0.2 /tmp/Cove-v0.0.2.apk --repo FriskierGoat/cove-launcher-releases --clobber
