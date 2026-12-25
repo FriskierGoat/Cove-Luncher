@@ -1,3 +1,5 @@
+# UPDATE COMING SOON!
+
 # Cove Launcher — APK releases
 
 Cove is a private, personal Android launcher with one calm home screen.
