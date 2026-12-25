@@ -49,4 +49,10 @@ old Cove first. Future APKs will be signed with the same key.
   It is not affiliated with Niagara Launcher.
 - This is a personal sideloaded app and is not on Google Play.
 
-Source is not published here. Only APK files and this README live in this repo.
+## License
+
+Cove is proprietary. You may download and install an unmodified APK for personal
+use; other rights are reserved. See [LICENSE](LICENSE).
+
+Source is not published here. This repository contains APK releases, this README,
+and the license notice.
