@@ -25,23 +25,9 @@ old Cove first. Future APKs will be signed with the same key.
 - **Requires:** Android 8.0 or newer
 - **Size:** about 70 KB
 
-## What is inside
+## Whats different from other launchers?
 
-- One home screen with a clock, date, and up to eight chosen apps.
-- A popup when Cove is not your default home app, with a button that opens the
-  phone's Home app settings.
-- Swipe up from the bottom to pull out search: recent apps, recently installed
-  apps, and live search across every app.
-- Slide in from the right edge (or the left edge in settings) to pull out the
-  hidden A–Z alphabet. Slide your finger along it to browse all apps in
-  alphabetical order.
-- Launcher settings at the bottom, with clock styles, clock font, 24/12-hour
-  time, date toggle, app font, custom `.ttf`/`.otf` fonts, accent colours,
-  wallpaper shade, text size, icon styles, icon size, custom logos for single
-  apps, home app picker, hidden apps, and alphabet edge choice.
-- A version label starting at **0.0.1**, with **Check for updates** that asks
-  GitHub for the latest release. It also detects a newer APK upload on the same
-  release, and opens the release page or APK download.
+This launcher doesn't focus on giving you one type of look for your phone. I started working on this launcher for giving everyone something no other launcher offer's, the possibility to have any type of style you want while having everything fully customizable! Change anything, anytime COMPLETELY FREE!
 
 ## Notes
 
