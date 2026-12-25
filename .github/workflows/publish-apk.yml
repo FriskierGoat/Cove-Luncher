@@ -1,0 +1,24 @@
+name: Publish v0.0.1 APK
+
+on: push
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download and verify APK
+        run: |
+          set -euo pipefail
+          PAGE="https://tmpfiles.org/wzARqDHjH33h/cove-v0.0.1.apk"
+          LINK=$(curl -fsSL --retry 4 "$PAGE" | grep -oE 'https://tmpfiles.org/dl/[^"]+' | head -1)
+          test -n "$LINK"
+          curl -fsSL --retry 4 -o /tmp/Cove-v0.0.1.apk "$LINK"
+          echo "842b23593595cb40ee7907c810a9c2bc6426f882dd0f892f7cf593f8b4bb8055  /tmp/Cove-v0.0.1.apk" | sha256sum -c -
+      - name: Upload release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release upload v0.0.1 /tmp/Cove-v0.0.1.apk --clobber
