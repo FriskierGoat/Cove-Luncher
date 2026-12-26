@@ -1,0 +1,16 @@
+name: Upload APK
+on:
+  workflow_dispatch:
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download APK
+        run: curl -L -o Cove-v0031.apk https://cove-apk-ci2byp-preview.freebuff.site/Cove-v0031.apk
+      - name: Upload to release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v0.0.31
+          files: Cove-v0031.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
