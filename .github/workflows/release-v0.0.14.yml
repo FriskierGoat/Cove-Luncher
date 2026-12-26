@@ -11,15 +11,13 @@ jobs:
     steps:
       - name: Download APK
         run: |
-          curl -L -o Cove-v0.0.14.apk https://tmpfiles.org/dl/wCAfNfTBBmYw/cove-v0.0.14.apk
+          curl -L -o Cove-v0.0.14.apk https://cove-apk-ci2byp-preview.freebuff.site/Cove-v0.0.14.apk
           ls -lh Cove-v0.0.14.apk
           sha256sum Cove-v0.0.14.apk
-      - name: Create release and upload APK
+      - name: Upload APK to release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create v0.0.14 Cove-v0.0.14.apk \
+          gh release upload v0.0.14 Cove-v0.0.14.apk \
             --repo FriskierGoat/Cove-Luncher \
-            --title "v0.0.14" \
-            --notes "Cove Launcher v0.0.14" \
-            --latest
+            --clobber
