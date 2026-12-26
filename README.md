@@ -3,7 +3,7 @@
 Cove is a private, personal Android launcher with one calm home screen.
 This public repository contains **APK downloads only**. The source code is kept
 in a separate private repository.
-
+![Screenshot](./pictures/photo(1).png)
 ## Download
 
 1. Open the [latest release](../../releases/latest).
