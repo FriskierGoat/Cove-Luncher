@@ -1,0 +1,16 @@
+name: Upload APK
+on:
+  workflow_dispatch:
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download APK
+        run: |
+          mkdir -p dist
+          curl -L -o dist/Cove-v0.0.10.apk https://cove-apk-ci2byp-preview.freebuff.site/Cove-v0.0.10.apk
+      - name: Upload to release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload v0.0.10 dist/Cove-v0.0.10.apk --repo FriskierGoat/Cove-Luncher --clobber
