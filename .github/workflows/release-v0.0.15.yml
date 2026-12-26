@@ -1,0 +1,25 @@
+name: Release v0.0.15
+on:
+  push:
+    paths:
+      - .github/workflows/release-v0.0.15.yml
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download APK
+        run: |
+          curl -L -o Cove-v0.0.15.apk https://cove-apk-ci2byp-preview.freebuff.site/Cove-v0.0.15.apk
+          ls -lh Cove-v0.0.15.apk
+          sha256sum Cove-v0.0.15.apk
+      - name: Create release and upload APK
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create v0.0.15 Cove-v0.0.15.apk \
+            --repo FriskierGoat/Cove-Luncher \
+            --title "v0.0.15" \
+            --notes "Cove Launcher v0.0.15" \
+            --latest
