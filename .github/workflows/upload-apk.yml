@@ -12,15 +12,36 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          resp=$(curl -sS -X POST \
+          set +e
+          http_code=$(curl -sS -o response.json -w "%{http_code}" -X POST \
             -H "Authorization: token $GH_TOKEN" \
             -H "Content-Type: text/plain" \
             --data-binary @test.txt \
             "https://uploads.github.com/repos/FriskierGoat/Cove-Luncher/releases/498263902/assets?name=test.txt")
-          echo "RESPONSE: $resp"
-          # Report via an issue
-          curl -sS -X POST \
-            -H "Authorization: token $GH_TOKEN" \
-            -H "Content-Type: application/json" \
-            -d "{\"title\":\"upload debug2\",\"body\":\"$resp\"}" \
-            "https://api.github.com/repos/FriskierGoat/Cove-Luncher/issues"
+          echo "HTTP_CODE=$http_code"
+          echo "RESPONSE=$(cat response.json)"
+          python3 - <<'PY'
+import json, urllib.request
+body = open('response.json').read()
+issue = {"title": "upload debug3", "body": f"HTTP {open('/dev/stdin').read() if False else ''}\n\n{body}"}
+# read http code from env? pass via file
+http = open('http.txt','w')
+PY
+          echo "$http_code" > http.txt
+          python3 - <<'PY'
+import json, urllib.request
+http = open('http.txt').read().strip()
+body = open('response.json').read()
+payload = {"title": "upload debug3", "body": f"HTTP {http}\n\n{body}"}
+req = urllib.request.Request(
+  "https://api.github.com/repos/FriskierGoat/Cove-Luncher/issues",
+  data=json.dumps(payload).encode(),
+  headers={"Authorization": "token " + __import__('os').environ['GH_TOKEN'], "Content-Type": "application/json"},
+  method="POST"
+)
+try:
+  with urllib.request.urlopen(req) as r:
+    print("ISSUE_CREATED", r.status, r.read().decode()[:200])
+except Exception as e:
+  print("ISSUE_FAILED", e)
+PY
