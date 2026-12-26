@@ -7,24 +7,30 @@ in a separate private repository.
 ## Download
 
 1. Open the [latest release](../../releases/latest).
-2. Download `Cove-v0.0.2.apk` from the **Assets** section.
+2. Download `Cove-v0.0.3.apk` from the **Assets** section.
 3. On your phone, allow installing apps from your browser or file manager when
    Android asks.
 4. Open **Cove** and tap **Open home settings**. Choose **Cove** as your Home
    app, then press Back.
 
-To update from 0.0.1, install 0.0.2 over the old copy. Both APKs use the same
-signing key, so your settings stay. If Android says an update cannot install,
-uninstall the old Cove first.
+To update from 0.0.2 or 0.0.1, install 0.0.3 over the old copy. All APKs use the
+same signing key, so your settings stay.
 
 ## Current version
 
-- **Version:** 0.0.2 (version code 2)
+- **Version:** 0.0.3 (version code 3)
 - **Package:** `app.cove.launcher`
 - **Requires:** Android 8.0 or newer
 - **Size:** about 1 MB (includes 14 bundled fonts)
 
-## What is new in 0.0.2
+## What is new in 0.0.3
+
+- **No internet permission.** Cove no longer checks GitHub by itself. The
+  Advanced page has one button that opens the releases page in your browser,
+  where the newest APK is always at the top.
+- The install permission list is now only "set wallpaper".
+
+## What was new in 0.0.2
 
 - **Clean home screen:** smaller app icons, no boxes behind rows, no blurred or
 darkened wallpaper.
@@ -50,12 +56,10 @@ wallpapers.
 - **Optional media player on Home:** title, artist, art and previous, play or
 pause, and next buttons. Needs Notification access.
 - **Settings pages:** Clock, Wallpaper, Look, Theme, Home screen, Media player
-and Advanced. Advanced has the update checker, Restart Cove (factory reset) and
+and Advanced. Advanced has the releases page, Restart Cove (factory reset) and
 Uninstall Cove.
 - **Search:** the search bar is hidden by default. Turn it on in Home screen
 settings. Swipe up on Home always opens search in a clean transparent sheet.
-- **Updates:** the checker reads the latest release here on GitHub and reports
-new versions or a newer APK in the same release.
 
 ## What is different from other launchers?
 
@@ -63,10 +67,11 @@ This launcher doesn't focus on giving you one type of look for your phone. I sta
 
 ## Permissions and access
 
-- **Internet:** only for the GitHub update check.
+- **No internet access.** Cove has no internet permission.
 - **Set wallpaper:** used only when you set a lock screen image from Gallery.
 - **Notification access (optional):** used only when you turn on the Media
   player. It reads the current song or video info and sends play controls.
+  Leave it off and the media player stays hidden.
 
 ## Notes
 
