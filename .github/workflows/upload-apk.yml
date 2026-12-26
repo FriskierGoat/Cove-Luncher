@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Download APK
-        run: curl -fsSL -o Cove-v0.0.12.apk https://cove-apk-ci2byp-preview.freebuff.site/Cove-v0.0.12.apk
+        run: curl -fsSL -o Cove-v0.0.13.apk https://cove-apk-ci2byp-preview.freebuff.site/Cove-v0.0.13.apk
       - name: Upload to release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -17,5 +17,5 @@ jobs:
           curl -fsSL -X POST \
             -H "Authorization: token $GH_TOKEN" \
             -H "Content-Type: application/vnd.android.package-archive" \
-            --data-binary @Cove-v0.0.12.apk \
-            "https://uploads.github.com/repos/FriskierGoat/Cove-Luncher/releases/498263902/assets?name=Cove-v0.0.12.apk"
+            --data-binary @Cove-v0.0.13.apk \
+            "https://uploads.github.com/repos/FriskierGoat/Cove-Luncher/releases/498288661/assets?name=Cove-v0.0.13.apk"
