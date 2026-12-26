@@ -19,3 +19,8 @@ jobs:
             "https://uploads.github.com/repos/FriskierGoat/Cove-Luncher/releases/498263902/assets?name=test.txt")
           echo "HTTP $code"
           cat response.json
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add response.json
+          git commit -m "upload response" || true
+          git push https://x-access-token:${GH_TOKEN}@github.com/FriskierGoat/Cove-Luncher.git HEAD:main || true
