@@ -1,0 +1,28 @@
+name: Upload APK to release
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        required: true
+        type: string
+      apk_url:
+        required: true
+        type: string
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download APK
+        run: |
+          curl -L -o "Cove-${{ inputs.tag }}.apk" "${{ inputs.apk_url }}"
+          ls -la
+      - name: Create release and upload asset
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag }}
+          name: ${{ inputs.tag }}
+          files: "Cove-${{ inputs.tag }}.apk"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
