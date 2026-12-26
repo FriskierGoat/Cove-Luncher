@@ -12,15 +12,18 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          code=$(curl -sS -o response.json -w "%{http_code}" -X POST \
+          set +e
+          curl -sS -o response.json -w "HTTP %{http_code}\n" -X POST \
             -H "Authorization: token $GH_TOKEN" \
             -H "Content-Type: text/plain" \
             --data-binary @test.txt \
-            "https://uploads.github.com/repos/FriskierGoat/Cove-Luncher/releases/498263902/assets?name=test.txt")
-          echo "HTTP $code"
+            "https://uploads.github.com/repos/FriskierGoat/Cove-Luncher/releases/498263902/assets?name=test.txt"
+          echo "---response---"
           cat response.json
+          echo
           git config user.name "github-actions"
           git config user.email "actions@github.com"
-          git add response.json
+          git add response.json || true
           git commit -m "upload response" || true
           git push https://x-access-token:${GH_TOKEN}@github.com/FriskierGoat/Cove-Luncher.git HEAD:main || true
+          exit 0
