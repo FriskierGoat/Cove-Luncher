@@ -8,25 +8,19 @@ jobs:
     steps:
       - name: Create small file
         run: echo hello > test.txt
-      - name: Upload to release
+      - name: Try upload and report
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          set +e
-          curl -sS -o response.json -w "HTTP %{http_code}\n" -X POST \
+          resp=$(curl -sS -X POST \
             -H "Authorization: token $GH_TOKEN" \
             -H "Content-Type: text/plain" \
             --data-binary @test.txt \
-            "https://uploads.github.com/repos/FriskierGoat/Cove-Luncher/releases/498263902/assets?name=test.txt" > http.txt
-          echo "---http---"
-          cat http.txt
-          echo "---response---"
-          cat response.json
-          echo
-          body=$(python3 -c "import json; print(json.dumps(open('response.json').read() if False else open('response.json').read()))")
-          # Create an issue with the response for debugging
+            "https://uploads.github.com/repos/FriskierGoat/Cove-Luncher/releases/498263902/assets?name=test.txt")
+          echo "RESPONSE: $resp"
+          # Report via an issue
           curl -sS -X POST \
             -H "Authorization: token $GH_TOKEN" \
             -H "Content-Type: application/json" \
-            -d "{\"title\":\"upload debug\",\"body\":\"$(cat response.json | tr '\n' ' ')\"}" \
+            -d "{\"title\":\"upload debug2\",\"body\":\"$resp\"}" \
             "https://api.github.com/repos/FriskierGoat/Cove-Luncher/issues"
