@@ -7,20 +7,12 @@ in a separate private repository.
 ## Download
 
 1. Open the [latest release](../../releases/latest).
-2. Download `Cove-v0.0.3.apk` from the **Assets** section.
+2. Download the latest `apk` release from the **Assets** section.
 3. On your phone, allow installing apps from your browser or file manager when
    Android asks.
 4. Open **Cove Launcher** and tap **Open home settings**. Choose **Cove Launcher** as your Home app, then press Back.
 
-To update go to **Advanced** and press *Download*. All APKs use the
-same signing key, so your settings stay.
-
-## Current version
-
-- **Version:** 0.0.3 (version code 3)
-- **Package:** `app.cove.launcher`
-- **Requires:** Android 8.0 or newer
-- **Size:** about 1 MB (includes 14 bundled fonts)
+To update go to **Advanced** and press *Download*. Settings should not be changed after updates!*
 
 ## What is different from other launchers?
 
