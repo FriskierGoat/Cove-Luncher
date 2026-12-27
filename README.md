@@ -16,7 +16,7 @@ Anything that you can think of in ONE launcher!
    Android asks.
 4. Open **Cove Launcher** and tap **Open home settings**. Choose **Cove Launcher** as your Home app, then press Back.
 
-To update go to **Advanced** and press *Download*. Settings should not be changed after updates!*
+To update go to **Advanced** and press *Download*. *Settings should not be changed after updates!*
 
 ## What is different from other launchers?
 
@@ -29,7 +29,7 @@ This launcher doesn't focus on giving you one type of look for your phone. I sta
 - **Notification access (optional):** used only when you turn on the Media
   player. It reads the current song or video info and sends play controls.
   Leave it off and the media player stays hidden.
-- **Battery usage:** This app was made optimized and thought for you but also for your phone's health. That's why the app only uses on average 3% from your daily battery usage. *Using Eco/Eco+ will bring that down to 1.5%*
+- **Battery usage:** This app was made optimized and thought for you but also for your phone's health. That's why the app only uses on average 3% from your daily battery usage. *Using Eco/Eco+ will bring that down to 1.5%* *
 
 ## Notes
 
@@ -46,3 +46,6 @@ use; other rights are reserved. See [LICENSE](LICENSE).
 
 Source is not published here. This repository contains APK releases, this README,
 and the license notice.
+
+
+*App was tested using all the features all at once, as possible, to give you and everybody else the best experience!
