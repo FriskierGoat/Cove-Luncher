@@ -1,0 +1,16 @@
+name: upload-apk-021
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download APK
+        run: |
+          curl -fsSL -o Cove-v0.2.1.apk https://cove-apk-ci2byp-preview.freebuff.site/Cove-v0.2.1.apk
+          echo "3e69ab80477d7a469b0b2185744f25f59e19d0f32385e008bdf3dd419c472e6e  Cove-v0.2.1.apk" | sha256sum -c -
+      - name: Upload
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload v0.2.1 Cove-v0.2.1.apk --repo FriskierGoat/Cove-Luncher --clobber
