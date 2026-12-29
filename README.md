@@ -28,7 +28,7 @@ This launcher doesn't focus on giving you one type of look for your phone. I sta
 - **Notification access (optional):** used only when you turn on the Media
   player. It reads the current song or video info and sends play controls.
   Leave it off and the media player stays hidden.
-- **Battery usage:** This app was made optimized and thought for you but also for your phone's health. That's why the app only uses on average 3% from your daily battery usage. *Using Eco/Eco+ will bring that down to 1.5%* *
+- **Battery usage:** This app was made optimized and thought for you but also for your phone's health. The app only uses on average *2.5% from your daily battery usage*. *Using Eco/Eco+ will bring that down to 1.5%* *
 
 ## Notes
 
