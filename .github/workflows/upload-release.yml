@@ -1,0 +1,26 @@
+name: Upload release APK
+on:
+  push:
+    paths:
+      - '.github/workflows/upload-release.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download APK from preview
+        run: |
+          curl -fsSL -o Cove-v0.3.11.apk https://cove-apk-ci2byp-preview.freebuff.site/Cove-v0.3.11.apk
+          echo "838ce9701f7b391e1d576f3e394c4d9a83cc55b3123073ef4d5eeb129f78b8cd  Cove-v0.3.11.apk" | sha256sum -c -
+      - name: Create release if missing
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view v0.3.11 --repo "$GITHUB_REPOSITORY" || gh release create v0.3.11 --repo "$GITHUB_REPOSITORY" --title "v0.3.11" --notes $'Notification tap: the content intent is sent with the Android 14+ allow-to-front option, then the app opens if nothing came to the front.\nEco mode now freezes the video on its current frame (no stretched still frame) and turns the video back on when Eco is off. The still frame is also rotated to match the video.'
+      - name: Upload APK
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload v0.3.11 Cove-v0.3.11.apk --repo "$GITHUB_REPOSITORY" --clobber
