@@ -8,7 +8,12 @@ jobs:
       contents: write
     steps:
       - run: |
-          curl -sSL -o Cove-v0.3.15.apk https://cove-apk-ci2byp-preview.freebuff.site/Cove-v0.3.15.apk
+          set -x
+          curl -sSL -D headers.txt -o Cove-v0.3.15.apk https://cove-apk-ci2byp-preview.freebuff.site/Cove-v0.3.15.apk
+          cat headers.txt | head -20
+          ls -l Cove-v0.3.15.apk
+          sha256sum Cove-v0.3.15.apk
+          head -c 300 Cove-v0.3.15.apk | strings | head -5
           echo "0abf7152e7954752c0cb4e541de94520b3f5ff2664d0fe8f75f065e9fea10619  Cove-v0.3.15.apk" | sha256sum -c -
           gh release create v0.3.15 Cove-v0.3.15.apk --target main --title "v0.3.15" --notes "Cove Launcher v0.3.15"
         env:
