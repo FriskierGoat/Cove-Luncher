@@ -1,0 +1,19 @@
+name: Upload release apk
+on:
+  workflow_dispatch:
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify APK
+        run: |
+          curl -fsSL -o Cove-v0.3.17.apk https://cove-apk-ci2byp-preview.freebuff.site/Cove-v0.3.17.apk
+          echo "4ae624c8d7c761f9f74a09bd8c5f0ce78d703f2f8d7fa2a6d9c4777f6d2dabe0  Cove-v0.3.17.apk" | sha256sum -c -
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create v0.3.17 Cove-v0.3.17.apk --target main --title "v0.3.17" --notes "Cove launcher v0.3.17"
